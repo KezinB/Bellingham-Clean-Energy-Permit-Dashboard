@@ -2,14 +2,14 @@ window.PERMIT_DATA = {
   "meta": {
     "title": "Bellingham Clean Energy Permits",
     "source": "https://permiteyes.us/bellingham/publicview.php",
-    "generatedAt": "2026-11-02T20:09:52Z",
+    "generatedAt": "2026-11-16T20:12:42Z",
     "methodology": "Keyword-based classification over Bellingham building permits from PermitEyes. Categories are estimated from permit descriptions and application metadata.",
-    "totalRecords": 2057,
-    "geocodedRecords": 1883,
+    "totalRecords": 2066,
+    "geocodedRecords": 1890,
     "categoryCounts": {
-      "Solar": 1654,
+      "Solar": 1661,
       "EV Charger": 38,
-      "Heat Pump": 365
+      "Heat Pump": 367
     },
     "searchTerms": [
       "solar",
@@ -31,49 +31,295 @@ window.PERMIT_DATA = {
   },
   "records": [
     {
-      "id": "102397",
-      "applicationId": "f30df682-d65f-11f1-b346-12716692ccab",
-      "permitId": "175ffded-c40f-11e9-9663-1c1b0dc2f592",
-      "category": "Heat Pump",
-      "date": "2026-11-02",
-      "appliedDate": "2026-11-02",
-      "issuedDate": "2026-11-02",
-      "address": "62 Bruce Rd",
+      "id": "102614",
+      "applicationId": "83d8819f-e1e9-11f1-8407-12716692ccab",
+      "permitId": "1e119133-c40e-11e9-9663-1c1b0dc2f592",
+      "category": "Solar",
+      "date": "2026-11-16",
+      "appliedDate": "2026-11-16",
+      "issuedDate": "",
+      "address": "34 Phillip Dr",
       "city": "Bellingham",
       "state": "MA",
-      "applicant": "Michael K. Laracy",
-      "description": "replacement of 50 gallon electric heat pump water heater under warranty",
-      "applicationType": "PLUMB",
-      "permitNumber": "P-26-0258",
+      "applicant": "Golden Group Construction Corp",
+      "description": "includes replacement of asphalt shingle sections only. does not include rubber roof.solar panel removal & re-installation (x20)",
+      "applicationType": "RESI",
+      "permitNumber": "",
+      "status": "Pending",
+      "matchedTerms": "solar",
+      "sourceKeywords": [
+        "solar"
+      ],
+      "sourceUrl": "https://permiteyes.us/bellingham/publicview.php",
+      "lat": 42.122068888984,
+      "lng": -71.473036553558,
+      "matchedAddress": "34 PHILLIP DR, BELLINGHAM, MA, 02019",
+      "propertyType": "Single Family Residential",
+      "yearBuilt": 1963,
+      "propertyValue": 536400.0
+    },
+    {
+      "id": "102495",
+      "applicationId": "2174ad15-da04-11f1-b346-12716692ccab",
+      "permitId": "e7d39225-f3f0-11ea-869b-e0d55edc1b7d",
+      "category": "Solar",
+      "date": "2026-11-12",
+      "appliedDate": "2026-11-06",
+      "issuedDate": "2026-11-12",
+      "address": "5 Scott St",
+      "city": "Bellingham",
+      "state": "MA",
+      "applicant": "Sunrun Installation Services",
+      "description": "installation of an interconnected rooftop pv system 28 panels 11.06kwdc and 2 tesla: powerwall 3, 27kwh lithium ion batteries - no structural",
+      "applicationType": "SOLAR",
+      "permitNumber": "S-26-0107",
       "status": "Permit Issued",
+      "matchedTerms": [
+        "solar",
+        "sunrun",
+        "pv"
+      ],
+      "sourceKeywords": [
+        "tesla"
+      ],
+      "sourceUrl": "https://permiteyes.us/bellingham/publicview.php",
+      "lat": 42.040797152136,
+      "lng": -71.488455092305,
+      "matchedAddress": "5 SCOTT ST, BELLINGHAM, MA, 02019",
+      "propertyType": "Single Family Residential",
+      "yearBuilt": 1820,
+      "propertyValue": 639300.0
+    },
+    {
+      "id": "102510",
+      "applicationId": "57ae2e25-dc41-11f1-bbfc-12716692ccab",
+      "permitId": "e7d39225-f3f0-11ea-869b-e0d55edc1b7d",
+      "category": "Solar",
+      "date": "2026-11-12",
+      "appliedDate": "2026-11-09",
+      "issuedDate": "2026-11-12",
+      "address": "2 Duhamel Wy",
+      "city": "Bellingham",
+      "state": "MA",
+      "applicant": "Sunrun Installation Services",
+      "description": "installation of an interconnected rooftop pv system 29 panels 11.455kwdc and 1 tesla: powerwall 3, 13.5kwh lithium ion battery - no structural",
+      "applicationType": "SOLAR",
+      "permitNumber": "S-26-0108",
+      "status": "Permit Issued",
+      "matchedTerms": [
+        "solar",
+        "sunrun",
+        "pv"
+      ],
+      "sourceKeywords": [
+        "tesla"
+      ],
+      "sourceUrl": "https://permiteyes.us/bellingham/publicview.php",
+      "lat": null,
+      "lng": null,
+      "matchedAddress": "",
+      "propertyType": "Single Family Residential",
+      "yearBuilt": 2021,
+      "propertyValue": 1177700.0
+    },
+    {
+      "id": "102568",
+      "applicationId": "e49455b3-deb9-11f1-bbfc-12716692ccab",
+      "permitId": "1e119133-c40e-11e9-9663-1c1b0dc2f592",
+      "category": "Solar",
+      "date": "2026-11-12",
+      "appliedDate": "2026-11-12",
+      "issuedDate": "",
+      "address": "12 Fourth Av",
+      "city": "Bellingham",
+      "state": "MA",
+      "applicant": "Tesla Energy Operations Inc",
+      "description": "temporarily remove 3 solar panels for thermal investigation.",
+      "applicationType": "RESI",
+      "permitNumber": "",
+      "status": "Ready for Inspectors Approval",
+      "matchedTerms": [
+        "solar",
+        "tesla energy"
+      ],
+      "sourceKeywords": [
+        "solar",
+        "tesla"
+      ],
+      "sourceUrl": "https://permiteyes.us/bellingham/publicview.php",
+      "lat": 42.094575324467,
+      "lng": -71.47248358435,
+      "matchedAddress": "12 4TH AVE, BELLINGHAM, MA, 02019",
+      "propertyType": null,
+      "yearBuilt": null,
+      "propertyValue": 0
+    },
+    {
+      "id": "102524",
+      "applicationId": "3d8dfada-dc87-11f1-bbfc-12716692ccab",
+      "permitId": "34167168-c4c2-11e9-9663-1c1b0dc2f592",
+      "category": "Heat Pump",
+      "date": "2026-11-11",
+      "appliedDate": "2026-11-11",
+      "issuedDate": "",
+      "address": "60 Stella Rd",
+      "city": "Bellingham",
+      "state": "MA",
+      "applicant": "Dave Giancola",
+      "description": "forge will install a whole-home, ducted heat pump system consisting of one condenser and one air handler located in the attic. in addition, forge will install an erv in the attic.",
+      "applicationType": "Sheetmetal/Mechanical",
+      "permitNumber": "",
+      "status": "Ready for Inspectors Approval",
       "matchedTerms": "heat pump",
       "sourceKeywords": [
         "heat pump"
       ],
       "sourceUrl": "https://permiteyes.us/bellingham/publicview.php",
-      "lat": 42.109227278049,
-      "lng": -71.480968043051,
-      "matchedAddress": "62 BRUCE RD, BELLINGHAM, MA, 02019",
+      "lat": 42.103276189902,
+      "lng": -71.476001158678,
+      "matchedAddress": "60 STELLA RD, BELLINGHAM, MA, 02019",
       "propertyType": "Single Family Residential",
-      "yearBuilt": 1969,
-      "propertyValue": 565200.0
+      "yearBuilt": 1960,
+      "propertyValue": 376400.0
+    },
+    {
+      "id": "102545",
+      "applicationId": "9f99f19a-dde1-11f1-bbfc-12716692ccab",
+      "permitId": "e33da028-c40e-11e9-9663-1c1b0dc2f592",
+      "category": "Heat Pump",
+      "date": "2026-11-11",
+      "appliedDate": "2026-11-11",
+      "issuedDate": "",
+      "address": "60 Stella Rd",
+      "city": "Bellingham",
+      "state": "MA",
+      "applicant": "Christopher Bevington",
+      "description": "forge will install a whole-home, ducted heat pump system consisting of one condenser and one air handler located in the attic. this will include all new ductwork. install an erv in the attic",
+      "applicationType": "ELECT",
+      "permitNumber": "",
+      "status": "Fee Paid",
+      "matchedTerms": "heat pump",
+      "sourceKeywords": [
+        "heat pump"
+      ],
+      "sourceUrl": "https://permiteyes.us/bellingham/publicview.php",
+      "lat": 42.103276189902,
+      "lng": -71.476001158678,
+      "matchedAddress": "60 STELLA RD, BELLINGHAM, MA, 02019",
+      "propertyType": "Single Family Residential",
+      "yearBuilt": 1960,
+      "propertyValue": 376400.0
+    },
+    {
+      "id": "102554",
+      "applicationId": "5cf35fe1-ddff-11f1-bbfc-12716692ccab",
+      "permitId": "e33da028-c40e-11e9-9663-1c1b0dc2f592",
+      "category": "Solar",
+      "date": "2026-11-11",
+      "appliedDate": "2026-11-11",
+      "issuedDate": "",
+      "address": "12 Fourth Av",
+      "city": "Bellingham",
+      "state": "MA",
+      "applicant": "Tesla Energy Operations Inc",
+      "description": "temporarily remove 3 solar panels.",
+      "applicationType": "ELECT",
+      "permitNumber": "",
+      "status": "Pending",
+      "matchedTerms": [
+        "solar",
+        "tesla energy"
+      ],
+      "sourceKeywords": [
+        "solar",
+        "tesla"
+      ],
+      "sourceUrl": "https://permiteyes.us/bellingham/publicview.php",
+      "lat": 42.094575324467,
+      "lng": -71.47248358435,
+      "matchedAddress": "12 4TH AVE, BELLINGHAM, MA, 02019",
+      "propertyType": null,
+      "yearBuilt": null,
+      "propertyValue": 0
+    },
+    {
+      "id": "102496",
+      "applicationId": "b60644aa-da04-11f1-b346-12716692ccab",
+      "permitId": "e33da028-c40e-11e9-9663-1c1b0dc2f592",
+      "category": "Solar",
+      "date": "2026-11-09",
+      "appliedDate": "2026-11-06",
+      "issuedDate": "2026-11-09",
+      "address": "5 Scott St",
+      "city": "Bellingham",
+      "state": "MA",
+      "applicant": "Sunrun Installation Services",
+      "description": "installation of an interconnected rooftop pv system 28 panels 11.06kwdc and 2 tesla: powerwall 3, 27kwh lithium ion batteries - trenching req: dc wire to be trenched 41 ft in diret material",
+      "applicationType": "ELECT",
+      "permitNumber": "E-26-0573",
+      "status": "Permit Issued",
+      "matchedTerms": [
+        "sunrun",
+        "pv"
+      ],
+      "sourceKeywords": [
+        "tesla"
+      ],
+      "sourceUrl": "https://permiteyes.us/bellingham/publicview.php",
+      "lat": 42.040797152136,
+      "lng": -71.488455092305,
+      "matchedAddress": "5 SCOTT ST, BELLINGHAM, MA, 02019",
+      "propertyType": "Single Family Residential",
+      "yearBuilt": 1820,
+      "propertyValue": 639300.0
+    },
+    {
+      "id": "102511",
+      "applicationId": "c8882309-dc41-11f1-bbfc-12716692ccab",
+      "permitId": "e33da028-c40e-11e9-9663-1c1b0dc2f592",
+      "category": "Solar",
+      "date": "2026-11-09",
+      "appliedDate": "2026-11-09",
+      "issuedDate": "2026-11-09",
+      "address": "2 Duhamel Wy",
+      "city": "Bellingham",
+      "state": "MA",
+      "applicant": "Sunrun Installation Services",
+      "description": "installation of an interconnected rooftop pv system 29 panels 11.455kwdc and 1 tesla: powerwall 3, 13.5kwh l ithium ion battery",
+      "applicationType": "ELECT",
+      "permitNumber": "E-26-0572",
+      "status": "Permit Issued",
+      "matchedTerms": [
+        "sunrun",
+        "pv"
+      ],
+      "sourceKeywords": [
+        "tesla"
+      ],
+      "sourceUrl": "https://permiteyes.us/bellingham/publicview.php",
+      "lat": null,
+      "lng": null,
+      "matchedAddress": "",
+      "propertyType": "Single Family Residential",
+      "yearBuilt": 2021,
+      "propertyValue": 1177700.0
     },
     {
       "id": "102403",
       "applicationId": "71e1f757-d6d2-11f1-b346-12716692ccab",
       "permitId": "e7d39225-f3f0-11ea-869b-e0d55edc1b7d",
       "category": "Solar",
-      "date": "2026-11-02",
+      "date": "2026-11-04",
       "appliedDate": "2026-11-02",
-      "issuedDate": "",
+      "issuedDate": "2026-11-04",
       "address": "61 Prospect St",
       "city": "Bellingham",
       "state": "MA",
       "applicant": "Sunrun Installation Services",
       "description": "installation of 1 tesla: powerwall 3, 13.5kwh lithium ion battery - existing solar system",
       "applicationType": "SOLAR",
-      "permitNumber": "",
-      "status": "Pending",
+      "permitNumber": "S-26-0106",
+      "status": "Permit Issued",
       "matchedTerms": [
         "solar",
         "sunrun"
@@ -95,17 +341,17 @@ window.PERMIT_DATA = {
       "applicationId": "0527bebb-d6d3-11f1-b346-12716692ccab",
       "permitId": "e33da028-c40e-11e9-9663-1c1b0dc2f592",
       "category": "Solar",
-      "date": "2026-11-02",
+      "date": "2026-11-03",
       "appliedDate": "2026-11-02",
-      "issuedDate": "",
+      "issuedDate": "2026-11-03",
       "address": "61 Prospect St",
       "city": "Bellingham",
       "state": "MA",
       "applicant": "Sunrun Installation Services",
       "description": "installation of 1 tesla: powerwall 3, 13.5kwh lithium ion battery - existing solar system",
       "applicationType": "ELECT",
-      "permitNumber": "",
-      "status": "Pending",
+      "permitNumber": "E-26-0557",
+      "status": "Permit Issued",
       "matchedTerms": [
         "solar",
         "sunrun"
@@ -123,6 +369,34 @@ window.PERMIT_DATA = {
       "propertyValue": 382700.0
     },
     {
+      "id": "102397",
+      "applicationId": "f30df682-d65f-11f1-b346-12716692ccab",
+      "permitId": "175ffded-c40f-11e9-9663-1c1b0dc2f592",
+      "category": "Heat Pump",
+      "date": "2026-11-02",
+      "appliedDate": "2026-11-02",
+      "issuedDate": "2026-11-02",
+      "address": "62 Bruce Rd",
+      "city": "Bellingham",
+      "state": "MA",
+      "applicant": "Michael K. Laracy",
+      "description": "replacement of 50 gallon electric heat pump water heater under warranty",
+      "applicationType": "PLUMB",
+      "permitNumber": "P-26-0258",
+      "status": "Complete",
+      "matchedTerms": "heat pump",
+      "sourceKeywords": [
+        "heat pump"
+      ],
+      "sourceUrl": "https://permiteyes.us/bellingham/publicview.php",
+      "lat": 42.109227278049,
+      "lng": -71.480968043051,
+      "matchedAddress": "62 BRUCE RD, BELLINGHAM, MA, 02019",
+      "propertyType": "Single Family Residential",
+      "yearBuilt": 1969,
+      "propertyValue": 565200.0
+    },
+    {
       "id": "102417",
       "applicationId": "e0446441-d6ee-11f1-b346-12716692ccab",
       "permitId": "e33da028-c40e-11e9-9663-1c1b0dc2f592",
@@ -137,7 +411,7 @@ window.PERMIT_DATA = {
       "description": "on roof- temporarily remove and replace solar panels, no change to solar system or array.",
       "applicationType": "ELECT",
       "permitNumber": "",
-      "status": "Pending",
+      "status": "Waiting for Additional Info",
       "matchedTerms": "solar",
       "sourceKeywords": [
         "solar"
@@ -1179,7 +1453,7 @@ window.PERMIT_DATA = {
       "description": "installation of 34 roof mounted pv solar panels at 13.94kw",
       "applicationType": "SOLAR",
       "permitNumber": "S-26-0094",
-      "status": "Permit Issued",
+      "status": "Complete",
       "matchedTerms": [
         "solar",
         "sunrun",
@@ -1211,7 +1485,7 @@ window.PERMIT_DATA = {
       "description": "installation of an interconnected rooftop pv system 24 panels 9.48kwdc and 1 tesla: powerwall 3, 13.5kwh lithium ion battery - no structural",
       "applicationType": "SOLAR",
       "permitNumber": "S-26-0095",
-      "status": "Permit Issued",
+      "status": "Complete",
       "matchedTerms": [
         "solar",
         "sunrun",
@@ -2386,7 +2660,7 @@ window.PERMIT_DATA = {
       "description": "installation of 6 roof mounted pv solar panels at 2.46kw to existing system with 1 tesla energy storage system at 12.5kw",
       "applicationType": "SOLAR",
       "permitNumber": "S-26-0083",
-      "status": "Permit Issued",
+      "status": "Complete",
       "matchedTerms": [
         "solar",
         "sunrun",
@@ -2516,7 +2790,7 @@ window.PERMIT_DATA = {
       "description": "installation of 9 roof mounted pv solar panels at 3.69kw to an existing solar system with 1 tesla energy storage system 13.5kw",
       "applicationType": "ELECT",
       "permitNumber": "E-26-0425",
-      "status": "Permit Issued",
+      "status": "Complete",
       "matchedTerms": [
         "solar",
         "sunrun",
@@ -3412,7 +3686,7 @@ window.PERMIT_DATA = {
       "description": "installation of 2 tesla: powerwall 3, 13.5kwh lithium ion batteries - existing solar",
       "applicationType": "SOLAR",
       "permitNumber": "S-26-0064",
-      "status": "Permit Issued",
+      "status": "Complete",
       "matchedTerms": [
         "solar",
         "sunrun"
@@ -3705,7 +3979,7 @@ window.PERMIT_DATA = {
       "description": "wiring of new mini split system",
       "applicationType": "ELECT",
       "permitNumber": "E-26-0346",
-      "status": "Permit Issued",
+      "status": "Complete",
       "matchedTerms": "mini split",
       "sourceKeywords": [
         "mini split"
@@ -3975,7 +4249,7 @@ window.PERMIT_DATA = {
       "description": "installation of an interconnected rooftop pv system 16 panels 6.56kwdc and 1 tesla: powerwall 3, 13.5kwh lithium ion battery",
       "applicationType": "ELECT",
       "permitNumber": "E-26-0329",
-      "status": "Permit Issued",
+      "status": "Complete",
       "matchedTerms": [
         "sunrun",
         "pv"
@@ -4382,7 +4656,7 @@ window.PERMIT_DATA = {
       "description": "installation of (2) air source heat pump outdoor systems, (4) indoor units and associated electrical work.",
       "applicationType": "ELECT",
       "permitNumber": "E-26-0315",
-      "status": "Permit Issued",
+      "status": "Complete",
       "matchedTerms": [
         "heat pump",
         "air source heat pump"
@@ -4542,7 +4816,7 @@ window.PERMIT_DATA = {
       "description": "installation of 2 tesla: powerwall 3, 13.5kwh lithium ion battery - existing solar system",
       "applicationType": "SOLAR",
       "permitNumber": "S-26-0057",
-      "status": "Permit Issued",
+      "status": "Complete",
       "matchedTerms": [
         "solar",
         "sunrun"
@@ -5491,7 +5765,7 @@ window.PERMIT_DATA = {
       "description": "install 3 energy storage batteries rated at 13.5kwh each in garage, interconnected to existing system",
       "applicationType": "RESI",
       "permitNumber": "R-26-0358",
-      "status": "Waiting for Additional Info",
+      "status": "Permit Issued",
       "matchedTerms": "tesla energy",
       "sourceKeywords": [
         "tesla"
@@ -5666,7 +5940,7 @@ window.PERMIT_DATA = {
       "description": "replace existing fossil fuel furnace with 4 ton air source heat pump",
       "applicationType": "ELECT",
       "permitNumber": "E-26-0240",
-      "status": "Permit Issued",
+      "status": "Complete",
       "matchedTerms": [
         "heat pump",
         "air source heat pump"
@@ -6825,7 +7099,7 @@ window.PERMIT_DATA = {
       "description": "parking lot: install customer provided (6) btc 360kw ev charging stations (6 ports). furnish & install conduits and cables from the distribution cabinet to the ev charging stations.",
       "applicationType": "ELECT",
       "permitNumber": "E-26-0159",
-      "status": "Permit Issued",
+      "status": "Complete",
       "matchedTerms": "charging station",
       "sourceKeywords": [
         "charging station"
@@ -7649,7 +7923,7 @@ window.PERMIT_DATA = {
       "description": "install 3 energy storage batteries rated at 13.5kwh each in garage, interconnected to existing system",
       "applicationType": "ELECT",
       "permitNumber": "",
-      "status": "Hold",
+      "status": "Fee Paid",
       "matchedTerms": "tesla energy",
       "sourceKeywords": [
         "tesla"
