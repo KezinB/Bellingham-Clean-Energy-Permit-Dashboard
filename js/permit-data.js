@@ -2,12 +2,12 @@ window.PERMIT_DATA = {
   "meta": {
     "title": "Bellingham Clean Energy Permits",
     "source": "https://permiteyes.us/bellingham/publicview.php",
-    "generatedAt": "2026-11-30T23:14:46Z",
+    "generatedAt": "2026-12-07T23:44:55Z",
     "methodology": "Keyword-based classification over Bellingham building permits from PermitEyes. Categories are estimated from permit descriptions and application metadata.",
-    "totalRecords": 2078,
-    "geocodedRecords": 1900,
+    "totalRecords": 2081,
+    "geocodedRecords": 1903,
     "categoryCounts": {
-      "Solar": 1668,
+      "Solar": 1671,
       "EV Charger": 38,
       "Heat Pump": 372
     },
@@ -30,6 +30,278 @@ window.PERMIT_DATA = {
     ]
   },
   "records": [
+    {
+      "id": "102864",
+      "applicationId": "c14bfbaa-eda4-11f1-8407-12716692ccab",
+      "permitId": "e7d39225-f3f0-11ea-869b-e0d55edc1b7d",
+      "category": "Solar",
+      "date": "2026-12-07",
+      "appliedDate": "2026-12-01",
+      "issuedDate": "2026-12-07",
+      "address": "95 Lisaann Dr",
+      "city": "Bellingham",
+      "state": "MA",
+      "applicant": "Sunrun Installation Services",
+      "description": "installation of an interconnected rooftop pv system 21 panels 8.61kwdc and 3 solaredge nexis batteries (14kwh) - no structural",
+      "applicationType": "SOLAR",
+      "permitNumber": "S-26-0113",
+      "status": "Permit Issued",
+      "matchedTerms": [
+        "solar",
+        "sunrun",
+        "pv"
+      ],
+      "sourceKeywords": [
+        "solar"
+      ],
+      "sourceUrl": "https://permiteyes.us/bellingham/publicview.php",
+      "lat": 42.104772705643,
+      "lng": -71.47993543458,
+      "matchedAddress": "95 LISA ANN DR, BELLINGHAM, MA, 02019",
+      "propertyType": "Single Family Residential",
+      "yearBuilt": 1961,
+      "propertyValue": 364000.0
+    },
+    {
+      "id": "102949",
+      "applicationId": "640db72a-f278-11f1-8407-12716692ccab",
+      "permitId": "e33da028-c40e-11e9-9663-1c1b0dc2f592",
+      "category": "Solar",
+      "date": "2026-12-07",
+      "appliedDate": "2026-12-07",
+      "issuedDate": "",
+      "address": "49 Candlelight Ln",
+      "city": "Bellingham",
+      "state": "MA",
+      "applicant": "Tesla Energy Operations Inc",
+      "description": "replace defective powerwall at no cost to homeowner.",
+      "applicationType": "ELECT",
+      "permitNumber": "",
+      "status": "Pending",
+      "matchedTerms": "tesla energy",
+      "sourceKeywords": [
+        "tesla"
+      ],
+      "sourceUrl": "https://permiteyes.us/bellingham/publicview.php",
+      "lat": 42.067118392572,
+      "lng": -71.467108213587,
+      "matchedAddress": "49 CANDLELIGHT LN, BELLINGHAM, MA, 02019",
+      "propertyType": "Single Family Residential",
+      "yearBuilt": 2020,
+      "propertyValue": 630300.0
+    },
+    {
+      "id": "102264",
+      "applicationId": "dceb5d4f-ce51-11f1-b346-12716692ccab",
+      "permitId": "34167168-c4c2-11e9-9663-1c1b0dc2f592",
+      "category": "Heat Pump",
+      "date": "2026-12-03",
+      "appliedDate": "2026-10-22",
+      "issuedDate": "2026-12-03",
+      "address": "17 Bucky Dr",
+      "city": "Bellingham",
+      "state": "MA",
+      "applicant": "Steven Morgan",
+      "description": "replacement of gas-fired furnace and air conditioning system, with heat pump.",
+      "applicationType": "Sheetmetal/Mechanical",
+      "permitNumber": "SH-MECH-26-0106",
+      "status": "Permit Issued",
+      "matchedTerms": "heat pump",
+      "sourceKeywords": [
+        "heat pump"
+      ],
+      "sourceUrl": "https://permiteyes.us/bellingham/publicview.php",
+      "lat": 42.048919930763,
+      "lng": -71.489496761398,
+      "matchedAddress": "17 BUCKY DR, BELLINGHAM, MA, 02019",
+      "propertyType": "Residential Condominium",
+      "yearBuilt": 1998,
+      "propertyValue": 316600.0
+    },
+    {
+      "id": "102806",
+      "applicationId": "7c3946e1-e8e4-11f1-8407-12716692ccab",
+      "permitId": "e7d39225-f3f0-11ea-869b-e0d55edc1b7d",
+      "category": "Solar",
+      "date": "2026-12-03",
+      "appliedDate": "2026-11-25",
+      "issuedDate": "2026-12-03",
+      "address": "421 Hartford Av",
+      "city": "Bellingham",
+      "state": "MA",
+      "applicant": "Sunrun Installation Services",
+      "description": "installation of an interconnected rooftop pv system 16 panels 6.56kwdc and 3 solaredge nexis batteries (14.70kwh) - no structural",
+      "applicationType": "SOLAR",
+      "permitNumber": "S-26-0112",
+      "status": "Permit Issued",
+      "matchedTerms": [
+        "solar",
+        "sunrun",
+        "pv"
+      ],
+      "sourceKeywords": [
+        "solar"
+      ],
+      "sourceUrl": "https://permiteyes.us/bellingham/publicview.php",
+      "lat": 42.128794508328,
+      "lng": -71.451890293413,
+      "matchedAddress": "421 HARTFORD AVE, BELLINGHAM, MA, 02019",
+      "propertyType": null,
+      "yearBuilt": null,
+      "propertyValue": 0
+    },
+    {
+      "id": "102776",
+      "applicationId": "1ddaca20-e77e-11f1-8407-12716692ccab",
+      "permitId": "88012673-fcb3-11ea-869b-e0d55edc1b7d",
+      "category": "Solar",
+      "date": "2026-12-02",
+      "appliedDate": "2026-11-23",
+      "issuedDate": "2026-12-02",
+      "address": "293 Maple St",
+      "city": "Bellingham",
+      "state": "MA",
+      "applicant": "Brian Mcphail",
+      "description": "install a 210.60 kw dc rooftop solar system with 360 modules. this includes all ac and dc equipment, wiring, as well as racking. no ess installation.",
+      "applicationType": "CS",
+      "permitNumber": "CS-26-0003",
+      "status": "Permit Issued",
+      "matchedTerms": "solar",
+      "sourceKeywords": [
+        "solar"
+      ],
+      "sourceUrl": "https://permiteyes.us/bellingham/publicview.php",
+      "lat": 42.104138819768,
+      "lng": -71.448435605804,
+      "matchedAddress": "293 MAPLE ST, BELLINGHAM, MA, 02019",
+      "propertyType": "Developable Industrial Land",
+      "yearBuilt": null,
+      "propertyValue": 361200.0
+    },
+    {
+      "id": "102807",
+      "applicationId": "e4c942c9-e8e4-11f1-8407-12716692ccab",
+      "permitId": "e33da028-c40e-11e9-9663-1c1b0dc2f592",
+      "category": "Solar",
+      "date": "2026-12-02",
+      "appliedDate": "2026-11-25",
+      "issuedDate": "2026-12-02",
+      "address": "421 Hartford Av",
+      "city": "Bellingham",
+      "state": "MA",
+      "applicant": "Sunrun Installation Services",
+      "description": "installation of an interconnected rooftop pv system 16 panels 6.56kwdc and 3 solaredge nexis batteries (14.70kwh)",
+      "applicationType": "ELECT",
+      "permitNumber": "E-26-0612",
+      "status": "Permit Issued",
+      "matchedTerms": [
+        "solar",
+        "sunrun",
+        "pv"
+      ],
+      "sourceKeywords": [
+        "solar"
+      ],
+      "sourceUrl": "https://permiteyes.us/bellingham/publicview.php",
+      "lat": 42.128794508328,
+      "lng": -71.451890293413,
+      "matchedAddress": "421 HARTFORD AVE, BELLINGHAM, MA, 02019",
+      "propertyType": null,
+      "yearBuilt": null,
+      "propertyValue": 0
+    },
+    {
+      "id": "102865",
+      "applicationId": "2f1c4a7c-eda5-11f1-8407-12716692ccab",
+      "permitId": "e33da028-c40e-11e9-9663-1c1b0dc2f592",
+      "category": "Solar",
+      "date": "2026-12-02",
+      "appliedDate": "2026-12-01",
+      "issuedDate": "2026-12-02",
+      "address": "95 Lisaann Dr",
+      "city": "Bellingham",
+      "state": "MA",
+      "applicant": "Sunrun Installation Services",
+      "description": "installation of an interconnected rooftop pv system 21 panels 8.61kwdc and 3 solaredge nexis batteries (14.70kwh)",
+      "applicationType": "ELECT",
+      "permitNumber": "E-26-0609",
+      "status": "Permit Issued",
+      "matchedTerms": [
+        "solar",
+        "sunrun",
+        "pv"
+      ],
+      "sourceKeywords": [
+        "solar"
+      ],
+      "sourceUrl": "https://permiteyes.us/bellingham/publicview.php",
+      "lat": 42.104772705643,
+      "lng": -71.47993543458,
+      "matchedAddress": "95 LISA ANN DR, BELLINGHAM, MA, 02019",
+      "propertyType": "Single Family Residential",
+      "yearBuilt": 1961,
+      "propertyValue": 364000.0
+    },
+    {
+      "id": "102573",
+      "applicationId": "c29c250a-decc-11f1-bbfc-12716692ccab",
+      "permitId": "34167168-c4c2-11e9-9663-1c1b0dc2f592",
+      "category": "Heat Pump",
+      "date": "2026-12-01",
+      "appliedDate": "2026-11-17",
+      "issuedDate": "2026-12-01",
+      "address": "31 Easy St",
+      "city": "Bellingham",
+      "state": "MA",
+      "applicant": "Mario Veloz",
+      "description": "replace the old system with a new heat pump system without changing the existing ductwork.",
+      "applicationType": "Sheetmetal/Mechanical",
+      "permitNumber": "SH-MECH-26-0105",
+      "status": "Permit Issued",
+      "matchedTerms": "heat pump",
+      "sourceKeywords": [
+        "heat pump"
+      ],
+      "sourceUrl": "https://permiteyes.us/bellingham/publicview.php",
+      "lat": 42.069509119407,
+      "lng": -71.474205899089,
+      "matchedAddress": "31 EASY ST, BELLINGHAM, MA, 02019",
+      "propertyType": "Single Family Residential",
+      "yearBuilt": 1952,
+      "propertyValue": 351200.0
+    },
+    {
+      "id": "102763",
+      "applicationId": "1f2f0149-e757-11f1-8407-12716692ccab",
+      "permitId": "34167168-c4c2-11e9-9663-1c1b0dc2f592",
+      "category": "Heat Pump",
+      "date": "2026-12-01",
+      "appliedDate": "2026-11-23",
+      "issuedDate": "2026-12-01",
+      "address": "71 Sheila Dr",
+      "city": "Bellingham",
+      "state": "MA",
+      "applicant": "Brian D Lithway",
+      "description": "installation of (1) heat pump with (1) ductless air handler to service living area. installation of (1) heat pump with (3) ductless air handlers to service bedrooms.",
+      "applicationType": "Sheetmetal/Mechanical",
+      "permitNumber": "SH-MECH-26-0104",
+      "status": "Permit Issued",
+      "matchedTerms": [
+        "heat pump",
+        "ductless"
+      ],
+      "sourceKeywords": [
+        "heat pump",
+        "ductless"
+      ],
+      "sourceUrl": "https://permiteyes.us/bellingham/publicview.php",
+      "lat": 42.100566787081,
+      "lng": -71.47767156245,
+      "matchedAddress": "71 SHEILA DR, BELLINGHAM, MA, 02019",
+      "propertyType": "Single Family Residential",
+      "yearBuilt": 1960,
+      "propertyValue": 371100.0
+    },
     {
       "id": "102614",
       "applicationId": "83d8819f-e1e9-11f1-8407-12716692ccab",
@@ -132,7 +404,7 @@ window.PERMIT_DATA = {
       "description": "new solar panel installation",
       "applicationType": "SOLAR",
       "permitNumber": "",
-      "status": "Waiting for Signoff",
+      "status": "Ready for Inspectors Approval",
       "matchedTerms": "solar",
       "sourceKeywords": [
         "solar"
@@ -208,70 +480,6 @@ window.PERMIT_DATA = {
       "propertyType": "Single Family Residential",
       "yearBuilt": 1963,
       "propertyValue": 398000.0
-    },
-    {
-      "id": "102806",
-      "applicationId": "7c3946e1-e8e4-11f1-8407-12716692ccab",
-      "permitId": "e7d39225-f3f0-11ea-869b-e0d55edc1b7d",
-      "category": "Solar",
-      "date": "2026-11-25",
-      "appliedDate": "2026-11-25",
-      "issuedDate": "",
-      "address": "421 Hartford Av",
-      "city": "Bellingham",
-      "state": "MA",
-      "applicant": "Sunrun Installation Services",
-      "description": "installation of an interconnected rooftop pv system 16 panels 6.56kwdc and 3 solaredge nexis batteries (14.70kwh) - no structural",
-      "applicationType": "SOLAR",
-      "permitNumber": "",
-      "status": "Pending",
-      "matchedTerms": [
-        "solar",
-        "sunrun",
-        "pv"
-      ],
-      "sourceKeywords": [
-        "solar"
-      ],
-      "sourceUrl": "https://permiteyes.us/bellingham/publicview.php",
-      "lat": 42.128794508328,
-      "lng": -71.451890293413,
-      "matchedAddress": "421 HARTFORD AVE, BELLINGHAM, MA, 02019",
-      "propertyType": null,
-      "yearBuilt": null,
-      "propertyValue": 0
-    },
-    {
-      "id": "102807",
-      "applicationId": "e4c942c9-e8e4-11f1-8407-12716692ccab",
-      "permitId": "e33da028-c40e-11e9-9663-1c1b0dc2f592",
-      "category": "Solar",
-      "date": "2026-11-25",
-      "appliedDate": "2026-11-25",
-      "issuedDate": "",
-      "address": "421 Hartford Av",
-      "city": "Bellingham",
-      "state": "MA",
-      "applicant": "Sunrun Installation Services",
-      "description": "installation of an interconnected rooftop pv system 16 panels 6.56kwdc and 3 solaredge nexis batteries (14.70kwh)",
-      "applicationType": "ELECT",
-      "permitNumber": "",
-      "status": "Pending",
-      "matchedTerms": [
-        "solar",
-        "sunrun",
-        "pv"
-      ],
-      "sourceKeywords": [
-        "solar"
-      ],
-      "sourceUrl": "https://permiteyes.us/bellingham/publicview.php",
-      "lat": 42.128794508328,
-      "lng": -71.451890293413,
-      "matchedAddress": "421 HARTFORD AVE, BELLINGHAM, MA, 02019",
-      "propertyType": null,
-      "yearBuilt": null,
-      "propertyValue": 0
     },
     {
       "id": "102755",
@@ -390,66 +598,6 @@ window.PERMIT_DATA = {
       "propertyValue": 618900.0
     },
     {
-      "id": "102763",
-      "applicationId": "1f2f0149-e757-11f1-8407-12716692ccab",
-      "permitId": "34167168-c4c2-11e9-9663-1c1b0dc2f592",
-      "category": "Heat Pump",
-      "date": "2026-11-23",
-      "appliedDate": "2026-11-23",
-      "issuedDate": "",
-      "address": "71 Sheila Dr",
-      "city": "Bellingham",
-      "state": "MA",
-      "applicant": "Brian D Lithway",
-      "description": "installation of (1) heat pump with (1) ductless air handler to service living area. installation of (1) heat pump with (3) ductless air handlers to service bedrooms.",
-      "applicationType": "Sheetmetal/Mechanical",
-      "permitNumber": "",
-      "status": "Fee Paid",
-      "matchedTerms": [
-        "heat pump",
-        "ductless"
-      ],
-      "sourceKeywords": [
-        "heat pump",
-        "ductless"
-      ],
-      "sourceUrl": "https://permiteyes.us/bellingham/publicview.php",
-      "lat": 42.100566787081,
-      "lng": -71.47767156245,
-      "matchedAddress": "71 SHEILA DR, BELLINGHAM, MA, 02019",
-      "propertyType": "Single Family Residential",
-      "yearBuilt": 1960,
-      "propertyValue": 371100.0
-    },
-    {
-      "id": "102776",
-      "applicationId": "1ddaca20-e77e-11f1-8407-12716692ccab",
-      "permitId": "88012673-fcb3-11ea-869b-e0d55edc1b7d",
-      "category": "Solar",
-      "date": "2026-11-23",
-      "appliedDate": "2026-11-23",
-      "issuedDate": "",
-      "address": "293 Maple St",
-      "city": "Bellingham",
-      "state": "MA",
-      "applicant": "Brian Mcphail",
-      "description": "install a 210.60 kw dc rooftop solar system with 360 modules. this includes all ac and dc equipment, wiring, as well as racking. no ess installation.",
-      "applicationType": "CS",
-      "permitNumber": "",
-      "status": "Ready For Payment",
-      "matchedTerms": "solar",
-      "sourceKeywords": [
-        "solar"
-      ],
-      "sourceUrl": "https://permiteyes.us/bellingham/publicview.php",
-      "lat": 42.104138819768,
-      "lng": -71.448435605804,
-      "matchedAddress": "293 MAPLE ST, BELLINGHAM, MA, 02019",
-      "propertyType": "Developable Industrial Land",
-      "yearBuilt": null,
-      "propertyValue": 361200.0
-    },
-    {
       "id": "102660",
       "applicationId": "3f24d110-e372-11f1-8407-12716692ccab",
       "permitId": "e33da028-c40e-11e9-9663-1c1b0dc2f592",
@@ -540,34 +688,6 @@ window.PERMIT_DATA = {
       "propertyType": "Single Family Residential",
       "yearBuilt": 1960,
       "propertyValue": 376400.0
-    },
-    {
-      "id": "102573",
-      "applicationId": "c29c250a-decc-11f1-bbfc-12716692ccab",
-      "permitId": "34167168-c4c2-11e9-9663-1c1b0dc2f592",
-      "category": "Heat Pump",
-      "date": "2026-11-17",
-      "appliedDate": "2026-11-17",
-      "issuedDate": "",
-      "address": "31 Easy St",
-      "city": "Bellingham",
-      "state": "MA",
-      "applicant": "Mario Veloz",
-      "description": "replace the old system with a new heat pump system without changing the existing ductwork.",
-      "applicationType": "Sheetmetal/Mechanical",
-      "permitNumber": "",
-      "status": "Fee Paid",
-      "matchedTerms": "heat pump",
-      "sourceKeywords": [
-        "heat pump"
-      ],
-      "sourceUrl": "https://permiteyes.us/bellingham/publicview.php",
-      "lat": 42.069509119407,
-      "lng": -71.474205899089,
-      "matchedAddress": "31 EASY ST, BELLINGHAM, MA, 02019",
-      "propertyType": "Single Family Residential",
-      "yearBuilt": 1952,
-      "propertyValue": 351200.0
     },
     {
       "id": "102628",
@@ -1261,34 +1381,6 @@ window.PERMIT_DATA = {
       "propertyValue": 611000.0
     },
     {
-      "id": "102264",
-      "applicationId": "dceb5d4f-ce51-11f1-b346-12716692ccab",
-      "permitId": "34167168-c4c2-11e9-9663-1c1b0dc2f592",
-      "category": "Heat Pump",
-      "date": "2026-10-22",
-      "appliedDate": "2026-10-22",
-      "issuedDate": "",
-      "address": "17 Bucky Dr",
-      "city": "Bellingham",
-      "state": "MA",
-      "applicant": "Steven Morgan",
-      "description": "replacement of gas-fired furnace and air conditioning system, with heat pump.",
-      "applicationType": "Sheetmetal/Mechanical",
-      "permitNumber": "",
-      "status": "Ready for Inspectors Approval",
-      "matchedTerms": "heat pump",
-      "sourceKeywords": [
-        "heat pump"
-      ],
-      "sourceUrl": "https://permiteyes.us/bellingham/publicview.php",
-      "lat": 42.048919930763,
-      "lng": -71.489496761398,
-      "matchedAddress": "17 BUCKY DR, BELLINGHAM, MA, 02019",
-      "propertyType": "Residential Condominium",
-      "yearBuilt": 1998,
-      "propertyValue": 316600.0
-    },
-    {
       "id": "101903",
       "applicationId": "ea0f5e76-bddc-11f1-9153-12716692ccab",
       "permitId": "e7d39225-f3f0-11ea-869b-e0d55edc1b7d",
@@ -1303,7 +1395,7 @@ window.PERMIT_DATA = {
       "description": "installation of 24 roof mounted pv solar panels at 10.25kw with 1 tesla energy storage system at 13.5kw",
       "applicationType": "SOLAR",
       "permitNumber": "S-26-0101",
-      "status": "Permit Issued",
+      "status": "Complete",
       "matchedTerms": [
         "solar",
         "sunrun",
@@ -1876,7 +1968,7 @@ window.PERMIT_DATA = {
       "description": "install mini split to provide all the heating and cooling to the newly constructed addition.",
       "applicationType": "Sheetmetal/Mechanical",
       "permitNumber": "SH-MECH-26-0090",
-      "status": "Permit Issued",
+      "status": "Complete",
       "matchedTerms": "mini split",
       "sourceKeywords": [
         "mini split"
@@ -3574,7 +3666,7 @@ window.PERMIT_DATA = {
       "description": "installation of an interconnected rooftop pv system 12 panels 4.92kwdc and 1 tesla: powerwall 3, 13.5kwh lithium ion battery - no structural",
       "applicationType": "SOLAR",
       "permitNumber": "S-26-0077",
-      "status": "Permit Issued",
+      "status": "Complete",
       "matchedTerms": [
         "solar",
         "sunrun",
@@ -4049,7 +4141,7 @@ window.PERMIT_DATA = {
       "description": "installation of 2 tesla: powerwall 3, 13.5kwh lithium ion batteries - existing solar",
       "applicationType": "ELECT",
       "permitNumber": "E-26-0362",
-      "status": "Permit Issued",
+      "status": "Complete",
       "matchedTerms": [
         "solar",
         "sunrun"
@@ -4285,7 +4377,7 @@ window.PERMIT_DATA = {
       "description": "installation of an interconnected rooftop pv system 17 panels 6.56kwdc and 1 tesla: powerwall 2, 13.5kwh lithium ion battery- existing solar system",
       "applicationType": "ELECT",
       "permitNumber": "E-26-0342",
-      "status": "Permit Issued",
+      "status": "Complete",
       "matchedTerms": [
         "solar",
         "sunrun",
@@ -5243,7 +5335,7 @@ window.PERMIT_DATA = {
       "description": "installation of 2 tesla: powerwall 3, 13.5kwh lithium ion battery - existing solar system",
       "applicationType": "ELECT",
       "permitNumber": "E-26-0311",
-      "status": "Permit Issued",
+      "status": "Complete",
       "matchedTerms": [
         "solar",
         "sunrun"
@@ -7644,7 +7736,7 @@ window.PERMIT_DATA = {
       "description": "installation of an interconnected rooftop pv system 5 panels 2.05kwdc and 1 tesla: powerwall 3, 13.5kwh lithium iron battery - existing solar system",
       "applicationType": "ELECT",
       "permitNumber": "E-26-0147",
-      "status": "Permit Issued",
+      "status": "Complete",
       "matchedTerms": [
         "solar",
         "sunrun",
