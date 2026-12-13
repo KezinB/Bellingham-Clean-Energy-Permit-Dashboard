@@ -36,6 +36,10 @@
     const ageBars = document.getElementById("ageBars");
     const valueBars = document.getElementById("valueBars");
     const trendChart = document.getElementById("trendChart");
+    const ageChartScroll = document.getElementById("ageChartScroll");
+    const trendChartScroll = document.getElementById("trendChartScroll");
+    const ageChartSlider = document.getElementById("ageChartSlider");
+    const trendChartSlider = document.getElementById("trendChartSlider");
     const trendNote = document.getElementById("trendNote");
     const ejPercent = document.getElementById("ej-percent");
     const resultsSummaries = document.querySelectorAll(".results-summary");
@@ -68,6 +72,11 @@
     let state = {};
     let map = null;
     let latestRecordDate = null;
+    const chartScrollControls = [
+        { viewport: ageChartScroll, slider: ageChartSlider },
+        { viewport: trendChartScroll, slider: trendChartSlider },
+        { viewport: document.getElementById("permitTableScroll"), slider: document.getElementById("tableChartSlider") }
+    ].filter((control) => control.viewport && control.slider);
 
     try {
         if (!core) {
@@ -103,6 +112,7 @@
         map = createMap();
         renderStaticMeta(records);
         wireControls();
+        wireChartScrollControls();
         loadSpatialLayers();
         render();
     } catch (criticalError) {
@@ -542,6 +552,7 @@
         renderValueChart(filtered);
         syncSelectedRecord(filtered);
         updateLegendUI();
+        requestAnimationFrame(updateChartScrollControls);
     }
 
     function getFilteredRecords() {
@@ -610,16 +621,39 @@
             options: { position: "bottomright" },
             onAdd: function () {
                 const div = L.DomUtil.create("div", "map-legend");
-                div.innerHTML = `<div class="map-legend-title">Categories</div>`;
+                const isMobileView = window.matchMedia("(max-width: 640px)").matches;
+                if (isMobileView) div.classList.add("is-collapsed");
+
+                div.innerHTML = `
+                    <div class="map-legend-header">
+                        <div class="map-legend-title">Categories</div>
+                        <button class="map-legend-toggle" type="button" aria-expanded="${isMobileView ? "false" : "true"}">
+                            ${isMobileView ? "Show" : "Hide"}
+                        </button>
+                    </div>
+                    <div class="map-legend-body"></div>
+                `;
+
+                const legendBody = div.querySelector(".map-legend-body");
+                const toggleButton = div.querySelector(".map-legend-toggle");
+
+                if (toggleButton) {
+                    L.DomEvent.on(toggleButton, "click", (e) => {
+                        L.DomEvent.stopPropagation(e);
+                        const collapsed = div.classList.toggle("is-collapsed");
+                        toggleButton.textContent = collapsed ? "Show" : "Hide";
+                        toggleButton.setAttribute("aria-expanded", collapsed ? "false" : "true");
+                    });
+                }
 
                 for (const cat of CATEGORY_ORDER) {
-                    const item = L.DomUtil.create("div", "legend-item", div);
+                    const item = L.DomUtil.create("div", "legend-item", legendBody);
                     item.dataset.category = cat;
                     if (!state.categories.includes(cat)) item.classList.add("is-inactive");
 
                     const dot = L.DomUtil.create("span", "legend-color " + CATEGORY_CLASS[cat], item);
-                    const label = document.createTextNode(cat === "EV Charger" ? "EV Chargers" : cat + "s");
-                    item.appendChild(label);
+                    const label = L.DomUtil.create("span", "legend-label", item);
+                    label.textContent = cat === "EV Charger" ? "EV Chargers" : cat;
 
                     L.DomEvent.on(item, "click", (e) => {
                         L.DomEvent.stopPropagation(e);
@@ -628,9 +662,9 @@
                 }
 
                 // Boundary item
-                const bItem = L.DomUtil.create("div", "legend-item", div);
+                const bItem = L.DomUtil.create("div", "legend-item", legendBody);
                 bItem.dataset.category = "Boundary";
-                bItem.innerHTML = `<span class="legend-color boundary"></span>Town Boundary`;
+                bItem.innerHTML = `<span class="legend-color boundary"></span><span class="legend-label">Town Boundary</span>`;
                 L.DomEvent.on(bItem, "click", (e) => {
                     L.DomEvent.stopPropagation(e);
                     if (map && map.boundaryLayer) {
@@ -641,12 +675,12 @@
                 });
 
                 // EJ item
-                const ejItem = L.DomUtil.create("div", "legend-item", div);
+                const ejItem = L.DomUtil.create("div", "legend-item", legendBody);
                 ejItem.dataset.category = "EJ";
                 ejItem.style.marginTop = "0.5rem";
                 ejItem.style.paddingTop = "0.5rem";
                 ejItem.style.borderTop = "1px solid rgba(0,0,0,0.05)";
-                ejItem.innerHTML = `<span class="legend-color ej-zone"></span>EJ Community`;
+                ejItem.innerHTML = `<span class="legend-color ej-zone"></span><span class="legend-label">EJ Community</span>`;
                 L.DomEvent.on(ejItem, "click", (e) => {
                     L.DomEvent.stopPropagation(e);
                     const checkbox = document.getElementById("toggleEjLayer");
@@ -657,9 +691,9 @@
                 });
 
                 // Parcel item
-                const pItem = L.DomUtil.create("div", "legend-item", div);
+                const pItem = L.DomUtil.create("div", "legend-item", legendBody);
                 pItem.dataset.category = "Parcel";
-                pItem.innerHTML = `<span class="legend-color parcel"></span>Property Parcels (Zoom +10)`;
+                pItem.innerHTML = `<span class="legend-color parcel"></span><span class="legend-label">${isMobileView ? "Parcels (+10)" : "Property Parcels (Zoom +10)"}</span>`;
                 L.DomEvent.on(pItem, "click", (e) => {
                     L.DomEvent.stopPropagation(e);
                     const checkbox = document.getElementById("toggleParcelLayer");
@@ -688,6 +722,39 @@
 
         syncChips();
         render();
+    }
+
+    function wireChartScrollControls() {
+        chartScrollControls.forEach(({ viewport, slider }) => {
+            slider.addEventListener("input", () => {
+                const maxScroll = getMaxHorizontalScroll(viewport);
+                viewport.scrollLeft = maxScroll * (Number(slider.value) / 100);
+            });
+
+            viewport.addEventListener("scroll", () => {
+                const maxScroll = getMaxHorizontalScroll(viewport);
+                slider.value = maxScroll ? Math.round((viewport.scrollLeft / maxScroll) * 100) : 0;
+            }, { passive: true });
+        });
+
+        window.addEventListener("resize", updateChartScrollControls);
+        updateChartScrollControls();
+    }
+
+    function updateChartScrollControls() {
+        chartScrollControls.forEach(({ viewport, slider }) => {
+            const maxScroll = getMaxHorizontalScroll(viewport);
+            const shell = slider.closest(".chart-slider-shell");
+            const hasOverflow = maxScroll > 4;
+
+            if (shell) shell.classList.toggle("is-hidden", !hasOverflow);
+            slider.disabled = !hasOverflow;
+            slider.value = hasOverflow ? Math.round((viewport.scrollLeft / maxScroll) * 100) : 0;
+        });
+    }
+
+    function getMaxHorizontalScroll(viewport) {
+        return Math.max(0, viewport.scrollWidth - viewport.clientWidth);
     }
 
     function buildPopupMarkup(item) {

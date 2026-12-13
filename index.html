@@ -171,7 +171,12 @@
                             <h2>Adoption by construction decade</h2>
                         </div>
                     </div>
-                    <div class="trend-chart" id="ageBars"></div>
+                    <div class="chart-scroll chart-scroll-wide" id="ageChartScroll" aria-label="Scrollable building age chart">
+                        <div class="trend-chart" id="ageBars"></div>
+                    </div>
+                    <label class="chart-slider-shell" for="ageChartSlider" aria-label="Scroll building age chart">
+                        <input class="chart-slider" id="ageChartSlider" type="range" min="0" max="100" value="0">
+                    </label>
                 </article>
 
                 <article class="wide-article">
@@ -182,7 +187,12 @@
                         </div>
                         <p class="table-note" id="trendNote"></p>
                     </div>
-                    <div class="trend-chart" id="trendChart" aria-label="Monthly permit trend chart"></div>
+                    <div class="chart-scroll chart-scroll-wide" id="trendChartScroll" aria-label="Scrollable monthly permit trend chart">
+                        <div class="trend-chart" id="trendChart" aria-label="Monthly permit trend chart"></div>
+                    </div>
+                    <label class="chart-slider-shell" for="trendChartSlider" aria-label="Scroll monthly permit trend chart">
+                        <input class="chart-slider" id="trendChartSlider" type="range" min="0" max="100" value="0">
+                    </label>
                 </article>
 
             </div>
@@ -207,7 +217,7 @@
                     <p class="table-note" id="tableNote"></p>
                 </div>
             </div>
-            <div class="table-wrap">
+            <div class="table-wrap" id="permitTableScroll">
                 <table id="permitTable">
                     <thead>
                         <tr>
@@ -223,6 +233,9 @@
                     <tbody></tbody>
                 </table>
             </div>
+            <label class="chart-slider-shell" for="tableChartSlider" aria-label="Scroll permit table">
+                <input class="chart-slider" id="tableChartSlider" type="range" min="0" max="100" value="0">
+            </label>
         </section>
 
         <section class="card detail-card hidden" id="recordDetailCard">
