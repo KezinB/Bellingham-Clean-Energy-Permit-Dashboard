@@ -641,6 +641,19 @@
         const instance = L.map("permitMap", { scrollWheelZoom: false, layers: [satellite] }).setView(MAP_CENTER, MAP_HOME_ZOOM);
         L.control.layers({ "Satellite": satellite, "Street": light }, null, { position: 'topright', collapsed: false }).addTo(instance);
 
+        // Dock the home/reset buttons as a Leaflet control directly under the zoom buttons.
+        const toolsEl = document.getElementById("mapTools");
+        if (toolsEl) {
+            const ToolsControl = L.Control.extend({
+                options: { position: "topleft" },
+                onAdd: function () {
+                    L.DomEvent.disableClickPropagation(toolsEl);
+                    return toolsEl;
+                }
+            });
+            instance.addControl(new ToolsControl());
+        }
+
         let boundaryLayer = null;
         if (window.BELLINGHAM_BOUNDARY) {
             boundaryLayer = L.geoJSON(window.BELLINGHAM_BOUNDARY, { style: { color: "#6366f1", weight: 2, fillOpacity: 0.03, dashArray: "5,5" } }).addTo(instance);
@@ -660,7 +673,7 @@
 
                 div.innerHTML = `
                     <div class="map-legend-header">
-                        <div class="map-legend-title">Categories</div>
+                        <div class="map-legend-title">Legend</div>
                         <button class="map-legend-toggle" type="button" aria-expanded="${isMobileView ? "false" : "true"}">
                             ${isMobileView ? "Show" : "Hide"}
                         </button>
@@ -711,9 +724,6 @@
                 // EJ item
                 const ejItem = L.DomUtil.create("div", "legend-item", legendBody);
                 ejItem.dataset.category = "EJ";
-                ejItem.style.marginTop = "0.5rem";
-                ejItem.style.paddingTop = "0.5rem";
-                ejItem.style.borderTop = "1px solid rgba(0,0,0,0.05)";
                 ejItem.innerHTML = `<span class="legend-color ej-zone"></span><span class="legend-label">EJ Community</span>`;
                 L.DomEvent.on(ejItem, "click", (e) => {
                     L.DomEvent.stopPropagation(e);

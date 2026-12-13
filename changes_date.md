@@ -2,6 +2,18 @@
 
 Latest first.
 
+## 2026-12-13 (v3.8)
+
+- Map layout tidied:
+  - home and reset buttons now sit as one group directly under the zoom buttons (they were floating bottom-left with inline styles);
+  - zoom and home/reset are matching 36 px button groups;
+  - base-layer switch and legend made compact (legend 200 px wide);
+  - legend Hide/Show now works (its CSS was missing) and is collapsed by default on phones;
+  - legend swatches fixed (an old `.map-legend span` rule turned every swatch into a grey pill);
+  - legend title "Categories" changed to "Legend", as it also lists map layers;
+  - attribution kept to one small line, full text on hover.
+- Three conflicting copies of the legend and map-control CSS merged into one block; removed unused legend classes and the old home-button style.
+
 ## 2026-12-13 (v3.7)
 
 - Street basemap switched from CARTO Positron to Esri Light Gray Canvas. CARTO basemaps now require an API key and were showing "API KEY REQUIRED" watermarks instead of map tiles.
