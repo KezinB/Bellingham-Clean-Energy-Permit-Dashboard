@@ -37,7 +37,7 @@ Reduce the need for manual in-person surveys by providing a digital estimation t
 ## 3. Technical Stack
 - **Frontend:** Vanilla HTML5, CSS3 (Modern Glassmorphism UI), JavaScript (ES6+).
 - **Architecture:** Modular "Core/UI" separation for improved stability.
-- **Mapping:** Leaflet.js with CartoDB Positron & Esri Satellite layers.
+- **Mapping:** Leaflet.js with Esri Light Gray Canvas (Street) and Esri World Imagery (Satellite) layers.
 - **Automation:** GitHub Actions (Weekly Workflows) on Windows-latest runners.
 - **Data Pipeline:** PowerShell + Python-based enrichment (`scripts/build_permit_dataset.ps1`).
 - **Testing:** Custom lightweight JavaScript unit testing suite.

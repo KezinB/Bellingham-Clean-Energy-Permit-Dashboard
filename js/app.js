@@ -628,8 +628,16 @@
 
     function createMap() {
         if (!window.L) return null;
-        const satellite = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 });
-        const light = L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", { maxZoom: 20 });
+        const satellite = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+            maxZoom: 19,
+            attribution: "Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community"
+        });
+        // CARTO basemaps now need an API key (tiles show "API KEY REQUIRED"), so Street uses Esri Light Gray Canvas.
+        const light = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+            maxNativeZoom: 16,
+            maxZoom: 20,
+            attribution: "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors, and the GIS User Community"
+        });
         const instance = L.map("permitMap", { scrollWheelZoom: false, layers: [satellite] }).setView(MAP_CENTER, MAP_HOME_ZOOM);
         L.control.layers({ "Satellite": satellite, "Street": light }, null, { position: 'topright', collapsed: false }).addTo(instance);
 

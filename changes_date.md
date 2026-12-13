@@ -2,6 +2,11 @@
 
 Latest first.
 
+## 2026-12-13 (v3.7)
+
+- Street basemap switched from CARTO Positron to Esri Light Gray Canvas. CARTO basemaps now require an API key and were showing "API KEY REQUIRED" watermarks instead of map tiles.
+- Added the tile attributions (Esri, OpenStreetMap contributors) that the map was missing.
+
 ## 2026-12-13 (v3.6)
 
 Previous state archived as tag `v3.5`.

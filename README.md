@@ -22,7 +22,7 @@ This project reduces the need for manual, in-person surveys by providing a digit
 ## Architecture & Tech Stack
 This project follows a "serverless" static approach to minimize hosting costs and complexity:
 - **Frontend:** Vanilla HTML5, CSS3 (Custom Light Theme + Glassmorphism), and JavaScript.
-- **Mapping:** [Leaflet.js](https://leafletjs.com/) with CartoDB Positron base tiles.
+- **Mapping:** [Leaflet.js](https://leafletjs.com/) with Esri Light Gray Canvas (Street) and Esri World Imagery (Satellite) base tiles.
 - **Data Pipeline:** A custom PowerShell script (`scripts/build_permit_dataset.ps1`) that automatically scrapes, processes, and geocodes permit records from the PermitEyes public portal.
 - **Hosting:** GitHub Pages.
 
