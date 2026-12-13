@@ -1,7 +1,11 @@
 param(
     [string]$JsonOutputPath = "data/permit_data.json",
     [string]$JsOutputPath = "js/permit-data.js",
-    [switch]$SkipGeocoding
+    [switch]$SkipGeocoding,
+    # Write the dataset even if the safety checks below fail (use only after checking the output by hand).
+    [switch]$Force,
+    [double]$MinGeocodeRate = 0.80,
+    [double]$MinRecordRatio = 0.90
 )
 
 Set-StrictMode -Version Latest
@@ -479,6 +483,41 @@ $meta = [ordered]@{
     }
     searchTerms = $searchTerms
 }
+
+# --- Safety checks: never publish a dataset from a failed scrape or geocode run ---
+$problems = New-Object System.Collections.Generic.List[string]
+
+if ($meta.totalRecords -eq 0) {
+    $problems.Add("No records were collected from the permit portal.")
+}
+
+if (-not $SkipGeocoding -and $meta.totalRecords -gt 0) {
+    $geocodeRate = $meta.geocodedRecords / $meta.totalRecords
+    if ($geocodeRate -lt $MinGeocodeRate) {
+        $problems.Add(("Only {0:P1} of records geocoded (minimum {1:P0}). The Census geocoder may have failed." -f $geocodeRate, $MinGeocodeRate))
+    }
+}
+
+if (Test-Path -LiteralPath $JsonOutputPath) {
+    try {
+        $previous = Get-Content -Raw -LiteralPath $JsonOutputPath | ConvertFrom-Json
+        $previousCount = @($previous.records).Count
+        if ($previousCount -gt 0 -and $meta.totalRecords -lt ($previousCount * $MinRecordRatio)) {
+            $problems.Add(("Record count fell from {0} to {1} (below {2:P0} of the previous run). The portal may have failed or changed." -f $previousCount, $meta.totalRecords, $MinRecordRatio))
+        }
+    } catch {
+        Write-Warning "Could not read the previous dataset for comparison: $($_.Exception.Message)"
+    }
+}
+
+if ($problems.Count -gt 0) {
+    $problems | ForEach-Object { Write-Warning $_ }
+    if (-not $Force) {
+        throw "Dataset not written: $($problems.Count) safety check(s) failed. Re-run with -Force to override after checking the data."
+    }
+    Write-Warning "-Force given: writing the dataset despite the failed checks."
+}
+# -------------------------------------------------------------------------------
 
 $dataset = [ordered]@{
     meta = $meta

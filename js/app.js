@@ -12,6 +12,8 @@
     };
     const MAP_CENTER = [42.0862, -71.4737];
     const MAP_HOME_ZOOM = 13;
+    const PARCEL_MIN_ZOOM = 16;
+    const SEARCH_DEBOUNCE_MS = 250;
     const DEFAULT_TABLE_LIMIT = 5;
     const core = window.DashboardCore;
 
@@ -169,6 +171,8 @@
                 updateParcelVisibility();
             }
             renderStaticMeta(records);
+            // EJ flags changed the popups, so force the markers to redraw.
+            if (map) map.markerSignature = null;
             render();
         } catch (err) { console.error("Spatial load error:", err); }
     }
@@ -177,7 +181,7 @@
         if (!map || !map.parcelLayer) return;
         const zoom = map.instance.getZoom();
         const toggle = document.getElementById("toggleParcelLayer");
-        if (toggle && toggle.checked && zoom >= 10) {
+        if (toggle && toggle.checked && zoom >= PARCEL_MIN_ZOOM) {
             if (!map.instance.hasLayer(map.parcelLayer)) map.parcelLayer.addTo(map.instance);
         } else {
             if (map.instance.hasLayer(map.parcelLayer)) map.instance.removeLayer(map.parcelLayer);
@@ -195,6 +199,18 @@
                 render();
                 searchDrawerOverlay.classList.remove("active");
                 document.body.style.overflow = "";
+            });
+        }
+
+        if (searchInput) {
+            let searchTimer = null;
+            searchInput.addEventListener("input", () => {
+                clearTimeout(searchTimer);
+                searchTimer = setTimeout(() => {
+                    if (searchInputMobile) searchInputMobile.value = searchInput.value;
+                    state.query = searchInput.value.trim().toLowerCase();
+                    render();
+                }, SEARCH_DEBOUNCE_MS);
             });
         }
 
@@ -272,6 +288,15 @@
 
         toDateInputs.forEach((input) => {
             input.addEventListener("input", () => syncLinkedInputs(input, toDateInputs));
+        });
+
+        // Desktop date fields apply straight away; the drawer fields still wait for "Apply Filters".
+        [fromDateDesktopInput, toDateDesktopInput].filter(Boolean).forEach((input) => {
+            input.addEventListener("change", () => {
+                state.fromDate = fromDateDesktopInput ? fromDateDesktopInput.value : "";
+                state.toDate = toDateDesktopInput ? toDateDesktopInput.value : "";
+                render();
+            });
         });
 
         if (mapHomeBtn) {
@@ -461,8 +486,8 @@
             trendNote.textContent = "No dated permits available.";
             return;
         }
-        const max = Math.max(...buckets.map(b => b.count), 1);
         const recent = buckets.slice(-12);
+        const max = Math.max(...recent.map(b => b.count), 1);
         trendNote.textContent = `Visualizing trends for ${allRecords.length} permits.`;
         recent.forEach(b => {
             trendChart.appendChild(createVerticalBarItem(
@@ -496,14 +521,6 @@
         
         item.append(countEl, bar, labelEl);
         return item;
-    }
-
-    function createBarRow(label, count, max, colorClass) {
-        const row = document.createElement("div");
-        row.className = "bar-row";
-        row.innerHTML = `<div class="bar-labels"><span>${label}</span><span>${formatNumber(count)}</span></div>
-                        <div class="bar-track"><div class="bar-fill ${colorClass || ""}" style="--bar-percent: ${(count/max)*100}%"></div></div>`;
-        return row;
     }
 
     function syncLinkedInputs(sourceInput, inputs) {
@@ -572,20 +589,29 @@
                 : (item.lat && item.lng ? "Outside EJ" : "Unknown");
             row.className = item.id === state.selectedRecordId ? "is-selected" : "";
             row.innerHTML = `<td>${formatDate(item.date)}</td>
-                             <td><span class="table-badge ${CATEGORY_CLASS[item.category]}">${item.category}</span></td>
-                             <td>${item.address}</td>
-                             <td class="description-cell">${item.description}</td>
-                             <td class="status-text">${item.status}</td>
-                             <td class="ej-status-cell">${item.isEjArea ? '<span class="ej-badge">Yes</span>' : "—"}</td>
-                             <td><button class="action-button compact">View</button></td>`;
-            row.querySelector(".ej-status-cell").innerHTML = ejStatusMarkup;
-            row.querySelector("button").onclick = () => showDetail(item);
+                             <td><span class="table-badge ${CATEGORY_CLASS[item.category]}">${escapeHtml(item.category)}</span></td>
+                             <td>${escapeHtml(item.address)}</td>
+                             <td class="description-cell">${escapeHtml(item.description)}</td>
+                             <td class="status-text">${escapeHtml(item.status)}</td>
+                             <td class="ej-status-cell">${ejStatusMarkup}</td>
+                             <td><button class="action-button compact" type="button">View</button></td>`;
+            row.querySelector("button").onclick = () => showDetail(item, { scroll: true });
             tableBody.appendChild(row);
         });
     }
 
+    function getFilterSignature() {
+        return JSON.stringify([state.categories, state.selectedMonth, state.query, state.fromDate, state.toDate]);
+    }
+
     function renderMap(items) {
         if (!map) return;
+        // Redraw markers and refit only when the filters change. Selecting a record
+        // keeps the user's pan/zoom and the open popup.
+        const signature = getFilterSignature();
+        if (map.markerSignature === signature) return;
+        map.markerSignature = signature;
+
         map.layer.clearLayers();
         if (!items.length) {
             if (map.boundaryLayer) map.instance.fitBounds(map.boundaryLayer.getBounds());
@@ -593,7 +619,7 @@
         }
         const markers = items.map(item => {
             const m = L.circleMarker([item.lat, item.lng], { radius: 5, color: CATEGORY_COLORS[item.category], weight: 1, fillColor: CATEGORY_COLORS[item.category], fillOpacity: 0.7 });
-            m.bindPopup(buildPopupMarkup(item)).on("click", () => showDetail(item));
+            m.bindPopup(buildPopupMarkup(item)).on("click", () => showDetail(item, { scroll: false }));
             return m;
         });
         const group = L.featureGroup(markers).addTo(map.layer);
@@ -693,7 +719,7 @@
                 // Parcel item
                 const pItem = L.DomUtil.create("div", "legend-item", legendBody);
                 pItem.dataset.category = "Parcel";
-                pItem.innerHTML = `<span class="legend-color parcel"></span><span class="legend-label">${isMobileView ? "Parcels (+10)" : "Property Parcels (Zoom +10)"}</span>`;
+                pItem.innerHTML = `<span class="legend-color parcel"></span><span class="legend-label">${isMobileView ? `Parcels (zoom ${PARCEL_MIN_ZOOM}+)` : `Property Parcels (zoom ${PARCEL_MIN_ZOOM}+)`}</span>`;
                 L.DomEvent.on(pItem, "click", (e) => {
                     L.DomEvent.stopPropagation(e);
                     const checkbox = document.getElementById("toggleParcelLayer");
@@ -765,7 +791,7 @@
                 <span class="popup-badge ${CATEGORY_CLASS[item.category]}">${item.category}</span></div>`;
     }
 
-    function showDetail(item) {
+    function showDetail(item, options = {}) {
         state.selectedRecordId = item.id;
         detailCard.classList.remove("hidden");
         document.getElementById("detailTitle").textContent = item.address;
@@ -786,7 +812,7 @@
         else ej.style.display = "none";
         
         render();
-        detailCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (options.scroll) detailCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
     function closeDetailPanel() {

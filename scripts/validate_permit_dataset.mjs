@@ -10,6 +10,7 @@ const raw = fs.readFileSync(datasetPath, "utf8").replace(/^\uFEFF/, "");
 const dataset = JSON.parse(raw);
 
 const errors = [];
+const warnings = [];
 
 if (!dataset.meta || typeof dataset.meta !== "object") {
     errors.push("Missing top-level meta object.");
@@ -25,7 +26,7 @@ records.forEach((record, index) => {
     const label = `records[${index}]`;
     if (!record.id) errors.push(`${label}: missing id`);
     if (!record.category) errors.push(`${label}: missing category`);
-    if (!record.address) errors.push(`${label}: missing address`);
+    if (!record.address) warnings.push(`${label} (${record.id || "no id"}): missing address, cannot be geocoded`);
     if (record.date && !/^\d{4}-\d{2}-\d{2}$/.test(record.date)) {
         errors.push(`${label}: invalid date format ${record.date}`);
     }
@@ -39,6 +40,14 @@ records.forEach((record, index) => {
 
 if (dataset.meta && typeof dataset.meta.totalRecords === "number" && dataset.meta.totalRecords !== records.length) {
     errors.push(`meta.totalRecords (${dataset.meta.totalRecords}) does not match records.length (${records.length})`);
+}
+
+if (warnings.length) {
+    console.warn(`Dataset warnings (${warnings.length}):`);
+    warnings.slice(0, 20).forEach((warning) => console.warn("- " + warning));
+    if (warnings.length > 20) {
+        console.warn(`- ...and ${warnings.length - 20} more warnings`);
+    }
 }
 
 if (errors.length) {

@@ -27,6 +27,17 @@ jobs:
         shell: pwsh
         run: .\scripts\build_permit_dataset.ps1
 
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Validate refreshed dataset
+        run: npm run validate:data
+
       - name: Commit and push updates
         shell: pwsh
         run: |

@@ -9,7 +9,7 @@ The dashboard provides estimates for:
 
 The dashboard also provides **Spatial Intelligence** layers:
 - **Environmental Justice (EJ) Areas**: Identifies adoption trends in historically underserved neighborhoods.
-- **Property Parcels**: High-resolution boundaries for verification (Zoom +4).
+- **Property Parcels**: High-resolution boundaries for verification (shown from zoom 16).
 - **Assessor Data**: Building age, property type, and assessed value context.
 
 Live Demo: [View Dashboard](https://KezinB.github.io/Bellingham-Clean-Energy-Permit-Dashboard/) *(Note: Requires GitHub Pages to be enabled)*
@@ -52,6 +52,8 @@ When you need to refresh the dashboard with the latest permits from the town por
    ```
 4. The script will fetch the latest data, geocode new addresses, and automatically overwrite the `js/permit-data.js` file.
 5. Commit the changes and push to the `main` branch to update the live GitHub Pages site.
+
+The same script runs automatically every Monday through GitHub Actions (`.github/workflows/refresh-data.yml`), which also runs the unit tests and the dataset validator before committing. The script stops without writing if fewer than 80% of records geocode or the record count falls below 90% of the previous run; use `-Force` only after checking the output.
 
 ## Limitations & Validation
 - **Heuristic Classification:** Permits are classified based on descriptions (e.g., searching for "solar", "photovoltaic", "evse"). This may miss ambiguously worded permits or capture false positives.
