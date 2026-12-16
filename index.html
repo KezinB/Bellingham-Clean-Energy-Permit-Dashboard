@@ -12,7 +12,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=2.1">
     <link rel="stylesheet" href="css/style.css?v=3.8">
-    <script src="https://unpkg.com/shpjs@6.2.0/dist/shp.js"></script>
     <script src="https://unpkg.com/@turf/turf@6/turf.min.js"></script>
 </head>
 
@@ -26,6 +25,10 @@
                     Residential clean-energy adoption estimates built from the public Bellingham permit portal,
                     then classified into solar, EV charger, and heat pump activity.
                 </p>
+                <p class="hero-text hero-note" id="count-note">
+                    Counts show installations: permits of the same type at one address within 180 days count once,
+                    and withdrawn or denied permits are left out. The map and table still list every permit.
+                </p>
                 <div class="hero-meta">
                     <span class="meta-pill" id="source-pill">Source: Bellingham PermitEyes</span>
                     <span class="meta-pill" id="updated-pill">Updated: Loading...</span>
@@ -34,7 +37,7 @@
             </div>
             <div class="hero-bubbles" aria-label="Summary metrics">
                 <article class="hero-bubble bubble-total">
-                    <p class="bubble-label">Total matched permits</p>
+                    <p class="bubble-label">Installations</p>
                     <p class="bubble-value" id="total-count">0</p>
                 </article>
                 <article class="hero-bubble bubble-solar">
@@ -50,7 +53,7 @@
                     <p class="bubble-value" id="hp-count">0</p>
                 </article>
                 <article class="hero-bubble bubble-accent">
-                    <p class="bubble-label">New this month</p>
+                    <p class="bubble-label" id="month-label">New this month</p>
                     <p class="bubble-value" id="month-count">0</p>
                 </article>
                 <article class="hero-bubble bubble-accent">
@@ -62,7 +65,7 @@
                     <p class="bubble-value" id="latest-date">-</p>
                 </article>
                 <article class="hero-bubble bubble-accent">
-                    <p class="bubble-label">Avg. permits / month</p>
+                    <p class="bubble-label">Avg. installations / month</p>
                     <p class="bubble-value" id="avg-monthly-count">0</p>
                 </article>
                 <article class="hero-bubble bubble-ej">
@@ -389,8 +392,8 @@
     <script src="vendor/leaflet/leaflet.js?v=3.5"></script>
     <script src="js/permit-data.js?v=3.5"></script>
     <script src="js/boundary-data.js?v=3.5"></script>
-    <script src="js/app-core.js?v=1.0"></script>
-    <script src="js/app.js?v=3.8"></script>
+    <script src="js/app-core.js?v=1.1"></script>
+    <script src="js/app.js?v=3.9"></script>
 </body>
 
 </html>

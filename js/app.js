@@ -94,6 +94,7 @@
         records = dataset.records
             .map(normalizeRecord)
             .sort((left, right) => right.timestamp - left.timestamp);
+        core.tagInstallations(records, 180);
 
         const latestRecordTimestamp = records.length ? records[0].timestamp : 0;
         latestRecordDate = latestRecordTimestamp ? new Date(latestRecordTimestamp) : null;
@@ -127,19 +128,13 @@
     }
 
     async function loadSpatialLayers() {
-        if (!window.shp || !window.turf) return;
+        if (!window.turf) return;
 
-        const getUrl = (path) => {
-            try { return new URL(path, window.location.href).href; }
-            catch (e) { return window.location.origin + "/" + path; }
-        };
-
+        // Layers are clipped to Bellingham at build time (scripts/build_gis_layers.mjs).
         try {
-            const ejFeatures = await shp(getUrl("phase2/zips/ej2020.zip"));
-            state.ejData = {
-                type: "FeatureCollection",
-                features: ejFeatures.features.filter(f => String(f.properties.MUNICIPALI || f.properties.MUNICIPAL || "").toUpperCase() === "BELLINGHAM")
-            };
+            const res = await fetch("data/ej_bellingham.geojson");
+            if (!res.ok) throw new Error("EJ layer HTTP " + res.status);
+            state.ejData = await res.json();
 
             records.forEach(record => {
                 if (record.lat && record.lng) {
@@ -155,21 +150,12 @@
             if (map && state.ejData) {
                 map.ejLayer = L.geoJSON(state.ejData, {
                     style: { color: "#00ff88", fillColor: "#00ff88", weight: 3, opacity: 0.9, fillOpacity: 0.25 },
-                    onEachFeature: (f, l) => l.bindPopup(`<strong>EJ Community</strong><br>${f.properties.EJ_CRIT_DE || ''}`)
+                    onEachFeature: (f, l) => l.bindPopup(`<strong>EJ Community</strong><br>${escapeHtml(f.properties.EJ_CRIT_DE || "")}`)
                 });
                 const toggle = document.getElementById("toggleEjLayer");
                 if (toggle && toggle.checked) map.ejLayer.addTo(map.instance);
             }
-
-            const parcelFeatures = await shp(getUrl("phase2/zips/L3_SHP_M025_BELLINGHAM.zip"));
-            state.parcelData = parcelFeatures;
-            if (map && state.parcelData) {
-                map.parcelLayer = L.geoJSON(state.parcelData, {
-                    style: { color: "#0f172a", weight: 1.5, opacity: 0.85, fillOpacity: 0 }
-                });
-                map.instance.on("zoomend", updateParcelVisibility);
-                updateParcelVisibility();
-            }
+            if (map) map.instance.on("zoomend", updateParcelVisibility);
             renderStaticMeta(records);
             // EJ flags changed the popups, so force the markers to redraw.
             if (map) map.markerSignature = null;
@@ -177,11 +163,34 @@
         } catch (err) { console.error("Spatial load error:", err); }
     }
 
+    // Parcels (about 1.2 MB) are fetched only the first time they can be shown.
+    let parcelLoading = null;
+    function loadParcels() {
+        if (!parcelLoading) {
+            parcelLoading = fetch("data/parcels_bellingham.geojson")
+                .then(res => { if (!res.ok) throw new Error("Parcel layer HTTP " + res.status); return res.json(); })
+                .then(data => {
+                    state.parcelData = data;
+                    map.parcelLayer = L.geoJSON(data, {
+                        style: { color: "#0f172a", weight: 1.5, opacity: 0.85, fillOpacity: 0 }
+                    });
+                    updateParcelVisibility();
+                })
+                .catch(err => { console.error("Parcel load error:", err); parcelLoading = null; });
+        }
+        return parcelLoading;
+    }
+
     function updateParcelVisibility() {
-        if (!map || !map.parcelLayer) return;
+        if (!map) return;
         const zoom = map.instance.getZoom();
         const toggle = document.getElementById("toggleParcelLayer");
-        if (toggle && toggle.checked && zoom >= PARCEL_MIN_ZOOM) {
+        const wanted = toggle && toggle.checked && zoom >= PARCEL_MIN_ZOOM;
+        if (!map.parcelLayer) {
+            if (wanted) loadParcels();
+            return;
+        }
+        if (wanted) {
             if (!map.instance.hasLayer(map.parcelLayer)) map.parcelLayer.addTo(map.instance);
         } else {
             if (map.instance.hasLayer(map.parcelLayer)) map.instance.removeLayer(map.parcelLayer);
@@ -368,8 +377,9 @@
         });
     }
 
-    function renderStaticMeta(allRecords) {
+    function renderStaticMeta(allPermits) {
         const meta = dataset.meta || {};
+        const allRecords = installationsOf(allPermits);
         totalCount.textContent = formatNumber(allRecords.length);
         solarCount.textContent = formatNumber(countByCategory(allRecords, "Solar"));
         evCount.textContent = formatNumber(countByCategory(allRecords, "EV Charger"));
@@ -389,9 +399,13 @@
         } else if (footerRefreshTime) {
             footerRefreshTime.textContent = "Last refresh: Unknown";
         }
-        if (coveragePill) coveragePill.textContent = "Map coverage: " + (meta.geocodedRecords || 0) + " / " + allRecords.length;
+        if (coveragePill) coveragePill.textContent = "Map coverage: " + (meta.geocodedRecords || 0) + " / " + allPermits.length;
+        const monthLabel = document.getElementById("month-label");
+        if (monthLabel && latestRecordDate) {
+            monthLabel.textContent = "New in " + latestRecordDate.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+        }
 
-        initializeDateRange(allRecords);
+        initializeDateRange(allPermits);
     }
 
     function initializeDateRange(allRecords) {
@@ -481,6 +495,8 @@
 
     function renderTrend(allRecords) {
         trendChart.innerHTML = "";
+        const permitCount = allRecords.length;
+        allRecords = installationsOf(allRecords);
         const buckets = buildMonthlyBuckets(allRecords);
         if (!buckets.length) {
             trendNote.textContent = "No dated permits available.";
@@ -488,7 +504,7 @@
         }
         const recent = buckets.slice(-12);
         const max = Math.max(...recent.map(b => b.count), 1);
-        trendNote.textContent = `Visualizing trends for ${allRecords.length} permits.`;
+        trendNote.textContent = `Visualizing trends for ${formatNumber(allRecords.length)} installations (${formatNumber(permitCount)} permits).`;
         recent.forEach(b => {
             trendChart.appendChild(createVerticalBarItem(
                 b.shortLabel, 
@@ -556,17 +572,18 @@
             return true;
         });
 
-        const text = `${filtered.length.toLocaleString()} permits match. ${geocoded.length.toLocaleString()} have coordinates.`;
+        const text = `${filtered.length.toLocaleString()} permits match (${installationsOf(filtered).length.toLocaleString()} installations). ${geocoded.length.toLocaleString()} have coordinates.`;
         resultsSummaries.forEach(el => el.textContent = text);
         visibleMapCount.textContent = formatNumber(geocoded.length);
 
         renderTable(filtered.slice(0, state.tableLimit));
         renderMap(geocoded);
         renderTrend(trendSource);
-        renderDistribution(filtered);
-        renderPropertyMixChart(filtered);
-        renderAgeChart(filtered);
-        renderValueChart(filtered);
+        const filteredInstallations = installationsOf(filtered);
+        renderDistribution(filteredInstallations);
+        renderPropertyMixChart(filteredInstallations);
+        renderAgeChart(filteredInstallations);
+        renderValueChart(filteredInstallations);
         syncSelectedRecord(filtered);
         updateLegendUI();
         requestAnimationFrame(updateChartScrollControls);
@@ -883,6 +900,7 @@
         return core.buildMonthlyBuckets(items);
     }
 
+    function installationsOf(items) { return items.filter(i => i.countsAsInstallation); }
     function countByCategory(items, cat) { return items.filter(i => i.category === cat).length; }
     function countInCurrentMonth(items) {
         if (!latestRecordDate) return 0;

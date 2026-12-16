@@ -34,8 +34,48 @@
             propertyValue: record.propertyValue || 0,
             isEjArea: false,
             ejCriteria: null,
+            countsAsInstallation: true,
             timestamp
         };
+    }
+
+    // Statuses that are not adoption: left out of every count.
+    const EXCLUDED_STATUSES = ["Withdrawn", "Permit Denied"];
+
+    function normalizeAddress(address) {
+        return String(address || "").toUpperCase().replace(/[.,#]/g, " ").replace(/\s+/g, " ").trim();
+    }
+
+    // One installation often has several permits (for example a SOLAR permit and an ELECT permit).
+    // Permits of the same category at the same address within windowDays of the first one count once.
+    // Sets countsAsInstallation on every record; returns the number of installations.
+    function tagInstallations(records, windowDays = 180) {
+        const windowMs = windowDays * 86400000;
+        const open = new Map();
+        let installations = 0;
+        const ordered = records.slice().sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+        ordered.forEach((record) => {
+            if (EXCLUDED_STATUSES.includes(record.status)) {
+                record.countsAsInstallation = false;
+                return;
+            }
+            const address = normalizeAddress(record.address);
+            if (!record.timestamp || !address || address === "UNKNOWN ADDRESS") {
+                record.countsAsInstallation = true;
+                installations++;
+                return;
+            }
+            const key = record.category + "|" + address;
+            const start = open.get(key);
+            if (start !== undefined && record.timestamp - start <= windowMs) {
+                record.countsAsInstallation = false;
+                return;
+            }
+            open.set(key, record.timestamp);
+            record.countsAsInstallation = true;
+            installations++;
+        });
+        return installations;
     }
 
     function filterRecords(records, state) {
@@ -137,6 +177,9 @@
 
     return {
         normalizeRecord,
+        tagInstallations,
+        normalizeAddress,
+        EXCLUDED_STATUSES,
         filterRecords,
         sortRecords,
         buildMonthlyBuckets,

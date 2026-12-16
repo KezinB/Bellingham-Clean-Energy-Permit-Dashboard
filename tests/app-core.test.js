@@ -118,3 +118,31 @@ test("exportRecordsToCsv escapes quotes and includes header row", () => {
     assert.match(csv, /"quoted ""value"""/);
     assert.match(csv, /"Ryan, Inc\."/);
 });
+
+test("tagInstallations counts SOLAR + ELECT permits at one address once", () => {
+    const recs = [
+        makeRecord({ id: "a", date: "2026-01-10", applicationType: "SOLAR", address: "9 Brookfield Ln" }),
+        makeRecord({ id: "b", date: "2026-02-20", applicationType: "ELECT", address: "9 BROOKFIELD LN." }),
+        makeRecord({ id: "c", date: "2026-03-01", category: "Heat Pump", address: "9 Brookfield Ln" })
+    ].map((r) => core.normalizeRecord(r, CATEGORY_ORDER));
+    assert.equal(core.tagInstallations(recs, 180), 2);
+    assert.deepEqual(recs.map((r) => r.countsAsInstallation), [true, false, true]);
+});
+
+test("tagInstallations starts a new installation after the window", () => {
+    const recs = [
+        makeRecord({ id: "a", date: "2024-01-10" }),
+        makeRecord({ id: "b", date: "2026-01-10" })
+    ].map((r) => core.normalizeRecord(r, CATEGORY_ORDER));
+    assert.equal(core.tagInstallations(recs, 180), 2);
+});
+
+test("tagInstallations leaves withdrawn and denied permits out", () => {
+    const recs = [
+        makeRecord({ id: "a", status: "Withdrawn", address: "1 A St" }),
+        makeRecord({ id: "b", status: "Permit Denied", address: "2 B St" }),
+        makeRecord({ id: "c", address: "3 C St" })
+    ].map((r) => core.normalizeRecord(r, CATEGORY_ORDER));
+    assert.equal(core.tagInstallations(recs, 180), 1);
+    assert.deepEqual(recs.map((r) => r.countsAsInstallation), [false, false, true]);
+});

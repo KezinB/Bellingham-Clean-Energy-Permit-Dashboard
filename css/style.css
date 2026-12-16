@@ -220,6 +220,12 @@ a:hover {
     line-height: 1.7;
 }
 
+.hero-text.hero-note {
+    margin-top: -1rem;
+    font-size: 0.92rem;
+    line-height: 1.55;
+}
+
 .hero-meta {
     display: flex;
     flex-wrap: wrap;

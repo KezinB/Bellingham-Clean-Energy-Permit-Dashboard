@@ -2,6 +2,14 @@
 
 Latest first.
 
+## 2026-12-16 (v3.9)
+
+- Counts are now installations, not permits (`tagInstallations()` in `js/app-core.js`): permits of the same category at the same address within 180 days count once (for example a SOLAR and an ELECT permit for one solar system). Withdrawn and denied permits are left out of all counts. Applies to the summary bubbles, trend, distribution and property charts and the EJ share; the map, table and CSV still list every permit. A note under the intro explains this.
+- On the 07 Dec 2026 dataset: 2,081 permits become 1,330 installations (Solar 1,671 to 1,004, Heat Pump 372 to 293, EV Charger 38 to 33).
+- "New this month" is now labelled with the month it counts (for example "New in Dec 2026").
+- EJ and parcel layers are clipped to Bellingham at build time (`scripts/build_gis_layers.mjs`) into `data/ej_bellingham.geojson` (11 KB) and `data/parcels_bellingham.geojson` (6 MB, about 1.2 MB compressed). The browser no longer downloads the 11.9 MB statewide EJ zip and the 3 MB parcel zip; parcels load only when first shown at zoom 16+. shpjs removed from the page.
+- Three new unit tests (9 in total, all passing).
+
 ## 2026-12-13 (v3.8)
 
 - Map layout tidied:
